@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sparalsound/uptime-basis-finops-mcp",
+  "title": "Uptime Basis Reliability, On-Call & Opsgenie Migration TCO Calculator",
+  "description": "Zero-key TCO calculator for 10 uptime, Playwright synthetic, on-call, and status page platforms.",
+  "version": "1.0.0",
+  "websiteUrl": "https://uptimebasis.com",
+  "repository": {
+    "url": "https://github.com/sparalsound/uptime-basis-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://uptimebasis.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": ["finops", "devops", "sre", "monitoring", "observability", "incident-management"],
+      "keywords": [
+        "uptime-monitoring",
+        "opsgenie",
+        "pagerduty",
+        "statuspage",
+        "playwright",
+        "synthetic-monitoring",
+        "finops",
+        "sre",
+        "hyperping",
+        "instatus",
+        "better-stack",
+        "checkly",
+        "uptimerobot",
+        "datadog"
+      ],
+      "tools": [
+        "calculate_reliability_tco",
+        "audit_opsgenie_or_vendor_migration",
+        "size_endpoints_from_config_snippet"
+      ],
+      "discoveryEndpoints": {
+        "llmsTxt": "https://uptimebasis.com/llms.txt",
+        "mcpCard": "https://uptimebasis.com/.well-known/mcp.json",
+        "openApiSpec": "https://uptimebasis.com/openapi.json",
+        "a2aAgentCard": "https://uptimebasis.com/.well-known/agent-card.json"
+      }
+    }
+  }
+}

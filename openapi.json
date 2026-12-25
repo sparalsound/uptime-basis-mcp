@@ -1,0 +1,203 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Uptime Basis Reliability & On-Call FinOps Calculator API",
+    "version": "2026.12.26",
+    "description": "Zero-key deterministic TCO normalization API across 10 uptime, Playwright synthetic, on-call responder, and status page platforms. Returns ranked monthly/annual costs, crossover cliffs, interactive simulator links on uptimebasis.com, and verified vendor plan links."
+  },
+  "servers": [
+    {
+      "url": "https://uptimebasis.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/calculate": {
+      "get": {
+        "operationId": "calculateReliabilityTcoGet",
+        "summary": "Calculate 10-vendor monitoring, on-call & status page TCO via query parameters",
+        "parameters": [
+          {
+            "name": "responders",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 8,
+              "minimum": 1,
+              "maximum": 250
+            },
+            "description": "Active engineers receiving wake-up on-call alerts"
+          },
+          {
+            "name": "monitors",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 80,
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "description": "Monitored HTTP URLs, APIs, and SSL endpoints"
+          },
+          {
+            "name": "subscribers",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1500,
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "description": "Public status page email/SMS/webhook subscribers"
+          },
+          {
+            "name": "interval_sec",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 30
+            },
+            "description": "Uptime check frequency in seconds (15, 30, 60, 180)"
+          },
+          {
+            "name": "regions",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 3
+            },
+            "description": "Geographic probe regions (1 to 10)"
+          },
+          {
+            "name": "browser_flows",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 4
+            },
+            "description": "Multi-step Playwright Chromium synthetic flows"
+          },
+          {
+            "name": "observers",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 12
+            },
+            "description": "Read-only dashboard viewers / stakeholders"
+          },
+          {
+            "name": "voice_paging",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "True if phone/SMS voice escalations are required; false if Slack/email only"
+          },
+          {
+            "name": "billing_cycle",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "annual",
+                "monthly"
+              ],
+              "default": "annual"
+            }
+          },
+          {
+            "name": "current_vendor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "none",
+                "opsgenie",
+                "jira_service_mgmt",
+                "pagerduty",
+                "atlassian_statuspage",
+                "datadog_synthetics"
+              ],
+              "default": "none"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic 10-platform TCO schedule, composite stack splits, interactive simulation URL, and verified plan signup links."
+          }
+        }
+      },
+      "post": {
+        "operationId": "calculateReliabilityTcoPost",
+        "summary": "Calculate 10-vendor TCO or parse a sitemap.xml / Prometheus targets.yml snippet",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "responders": {
+                    "type": "integer",
+                    "default": 8
+                  },
+                  "monitors": {
+                    "type": "integer",
+                    "default": 80
+                  },
+                  "subscribers": {
+                    "type": "integer",
+                    "default": 1500
+                  },
+                  "interval_sec": {
+                    "type": "integer",
+                    "default": 30
+                  },
+                  "regions": {
+                    "type": "integer",
+                    "default": 3
+                  },
+                  "browser_flows": {
+                    "type": "integer",
+                    "default": 4
+                  },
+                  "observers": {
+                    "type": "integer",
+                    "default": 12
+                  },
+                  "voice_paging": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "billing_cycle": {
+                    "type": "string",
+                    "enum": [
+                      "annual",
+                      "monthly"
+                    ],
+                    "default": "annual"
+                  },
+                  "current_vendor": {
+                    "type": "string",
+                    "default": "none"
+                  },
+                  "config_text": {
+                    "type": "string",
+                    "description": "Optional sitemap.xml, Prometheus YAML, OpenAPI JSON, or URL list snippet to auto-count endpoints"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic 10-platform TCO schedule, parsed route counts, interactive simulator URL, and verified plan signup links."
+          }
+        }
+      }
+    }
+  }
+}

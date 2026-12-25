@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "uptime-basis-finops": {
+      "type": "http",
+      "url": "https://uptimebasis.com/mcp"
+    }
+  }
+}
